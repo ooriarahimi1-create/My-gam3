@@ -3,327 +3,299 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آکادمی جادویی اتم‌ها</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمایشگاه نام‌گذاری</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
 *{box-sizing:border-box}
 body{
- margin:0;font-family:'Vazirmatn',sans-serif;
- background:linear-gradient(145deg,#25164b,#583b83,#b276b5);
- color:#fff;min-height:100vh;padding:18px;
+ margin:0;background:#100c20;color:#fff;
+ font-family:Vazirmatn,Tahoma,sans-serif;
 }
-#app{max-width:650px;margin:auto}
-.screen{display:none}
-.screen.active{display:block}
-.panel{
- background:rgba(255,255,255,.12);
- border:1px solid rgba(255,255,255,.25);
- border-radius:25px;padding:23px;
- box-shadow:0 15px 40px #180d3540;
- backdrop-filter:blur(12px);
+.container{max-width:850px;margin:auto;padding:16px}
+.hero{
+ text-align:center;padding:27px 15px;border-radius:24px;
+ background:linear-gradient(135deg,#7838a9,#34245d,#17152f);
+ border:1px solid #a77bd5;
+ box-shadow:0 10px 30px #0007;
 }
-.hero{text-align:center;padding:35px 15px}
-.crown{font-size:65px}
-h1{font-size:30px;color:#ffe0fa;margin:12px 0}
-h2{color:#ffe0fa}
+.logo{font-size:48px}
+h1{color:#f0d9ff;font-size:26px}
+.subtitle{color:#e0c9fa}
+.card{
+ background:#211b36;border:1px solid #51406f;
+ border-radius:20px;padding:19px;margin-top:16px;
+}
+h2{color:#e2bfff;font-size:20px}
+h3{color:#dcb6ff}
 p{line-height:2}
-.subtitle{color:#f6d9f4}
 button{
- font-family:inherit;border:0;cursor:pointer;
- font-size:15px;font-weight:800;border-radius:15px;
- padding:13px 19px;transition:.2s;
+ border:0;border-radius:13px;padding:13px 20px;
+ font-family:inherit;font-size:15px;font-weight:800;
+ cursor:pointer;background:#c59aef;color:#21132e;
 }
-button:active{transform:scale(.97)}
-.primary{
- background:linear-gradient(100deg,#ff92ce,#d9a3ff);
- color:#49235f;width:100%;margin-top:15px;
- box-shadow:0 5px 15px #120b3540;
+button:active{transform:scale(.98)}
+.primary{width:100%;margin-top:15px}
+.secondary{background:#49365f;color:white}
+input{
+ width:100%;padding:13px;margin-top:8px;
+ background:#171326;color:white;
+ border:1px solid #765a98;border-radius:11px;
+ font-family:inherit;font-size:15px;
 }
-.secondary{
- background:#ffffff20;color:white;
- border:1px solid #ffffff55;margin-top:10px;width:100%;
+label{font-weight:700;color:#e4d2f6}
+.hidden{display:none!important}
+.stats{
+ display:flex;justify-content:center;gap:8px;flex-wrap:wrap;
+ margin-top:18px
 }
-.stars{color:#ffe18a;letter-spacing:5px;font-size:24px}
-.info{
- display:flex;justify-content:space-around;gap:8px;
- margin:20px 0;
-}
-.info div{
- background:#ffffff17;border-radius:15px;
- padding:12px;text-align:center;flex:1;
- font-size:13px;
-}
-.map{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.stage{
- padding:15px 8px;border-radius:18px;
- background:#ffffff18;border:1px solid #ffffff30;
- text-align:center;cursor:pointer;
-}
-.stage.locked{opacity:.38;cursor:not-allowed}
-.stage.done{background:#d9a3ff30;border-color:#ffb8e8}
-.stage b{display:block;margin:6px 0}
-.stage span{font-size:26px}
-.top{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:18px;
-}
+.stat{background:#ffffff18;padding:9px 13px;border-radius:12px}
 .progress{
- height:10px;background:#ffffff25;border-radius:20px;
- overflow:hidden;margin:12px 0 22px;
+ background:#403451;height:9px;border-radius:20px;
+ overflow:hidden;margin-top:12px
 }
-#bar{height:100%;width:0;background:#ffaddd;transition:.3s}
-.tag{
- display:inline-block;background:#ffffff20;
- padding:6px 12px;border-radius:20px;font-size:12px;
+.bar{height:100%;background:#d0a1ff;width:0%;transition:.4s}
+.formula{
+ display:inline-block;direction:ltr;
+ background:#3b2d55;border:1px solid #8966b1;
+ padding:12px 18px;border-radius:12px;
+ font-size:25px;font-weight:900;margin:7px;
 }
-.question{font-size:18px;line-height:2;margin:20px 0}
-.options{display:grid;gap:10px}
-.option{
- text-align:right;width:100%;background:#ffffff17;
- color:white;border:1px solid #ffffff40;
+.stageicon{text-align:center;font-size:52px}
+.question{
+ padding:13px 0;border-bottom:1px solid #493c60;
 }
-.option:hover{background:#ffffff30}
-.option.correct{background:#267c6570;border:2px solid #8bffd2}
-.option.wrong{background:#a52f5870;border:2px solid #ff9eb7}
-.option:disabled{cursor:default}
-#feedback{
- display:none;margin-top:17px;padding:16px;
- border-radius:16px;background:#ffffff20;line-height:2;
+.question-number{color:#d5aaff;font-weight:900}
+.hint{font-size:13px;color:#c3b1d7}
+.result{
+ background:linear-gradient(135deg,#35214e,#211b36);
+ border:1px solid #ad83d5;border-radius:20px;
+ padding:18px;
 }
-#feedback.show{display:block}
-#feedback strong{color:#ffe3a4}
-.small{font-size:12px;color:#e8d5f4}
-.footer{text-align:center;font-size:12px;color:#e5c9ed;margin:20px}
+.answer-row{padding:10px 0;border-bottom:1px solid #66537b}
+.answer-row span{color:#e2b9ff;font-weight:800}
+.footer{text-align:center;color:#aa9cbd;padding:25px;font-size:12px}
+@media(max-width:500px){
+ h1{font-size:22px}
+ .formula{font-size:22px;padding:10px 14px}
+ .card{padding:14px}
+}
+@media print{
+ body{background:white;color:black}
+ .no-print{display:none!important}
+ .result{background:white;color:black;border:1px solid #555}
+ .result h2,.result h3,.result span{color:#46246b}
+ .answer-row{border-bottom:1px solid #ccc}
+}
 </style>
 </head>
 <body>
-<div id="app">
+<div class="container">
 
-<!-- صفحه شروع -->
-<section id="home" class="screen active">
- <div class="panel hero">
-  <div class="crown">👑</div>
-  <div class="stars">✦ ✧ ✦</div>
-  <h1>آکادمی جادویی اتم‌ها</h1>
-  <p class="subtitle">یک سفر اسرارآمیز در دنیای عناصر شیمیایی!</p>
-  <div style="font-size:45px">🧪 🪄 ⚛️</div>
-  <p>شاهزاده‌های دانشمند! جدول تناوبی به‌هم ریخته است. برای نجات سرزمین عناصر، باید رمز آرایش الکترونی را کشف کنید.</p>
-  <button class="primary" onclick="showMap()">✨ ورود به آکادمی</button>
-  <p class="small">ویژه دانش‌آموزان پایه دهم | فصل اول</p>
+<header class="hero">
+ <div class="logo">🧪</div>
+ <h1>آزمایشگاه نام‌گذاری</h1>
+ <div class="subtitle">عملیات رمزگشایی فرمول‌ها</div>
+ <div class="stats">
+  <div class="stat">💜 ۴ مرحله</div>
+  <div class="stat">⚗️ ۳۰ سؤال</div>
+  <div class="stat">🏆 مأموریت علمی</div>
+ </div>
+</header>
+
+<section id="start" class="card">
+ <h2>به آزمایشگاه خوش آمدی، دانشمند!</h2>
+ <p>
+  تعدادی فرمول شیمیایی رمزگذاری شده‌اند.
+  برای نجات آزمایشگاه باید نام علمی تمام ترکیب‌ها را پیدا کنی.
+ </p>
+ <p>🔹 مرحله اول: ترکیب‌های یونی معمولی</p>
+ <p>🔹 مرحله دوم: فلزات چندظرفیتی آهن، مس و کروم</p>
+ <p>🔹 مرحله سوم: ترکیب‌های مولکولی دوتایی</p>
+ <p>🔹 مرحله چهارم: چالش نهایی و ترکیبی</p>
+ <p class="hint">در پایان، نام هر ۳۰ ترکیب را در برگه پاسخ بنویس و تصویر آن را برای دبیر ارسال کن.</p>
+ <label>نام و نام خانوادگی:</label>
+ <input id="student" placeholder="نام خود را وارد کن">
+ <button class="primary" onclick="begin()">🚀 شروع مأموریت</button>
+</section>
+
+<section id="game" class="hidden">
+ <div class="card">
+  <div id="stageProgress"></div>
+  <div class="progress"><div id="bar" class="bar"></div></div>
+  <p id="stageCount"></p>
+ </div>
+
+ <div class="card">
+  <div class="stageicon" id="icon"></div>
+  <h2 id="stageTitle"></h2>
+  <p id="stageDescription"></p>
+  <div id="formulas" style="text-align:center"></div>
+  <p class="hint" id="tip"></p>
+  <button class="primary" onclick="nextStage()" id="nextButton">مرحله بعد ←</button>
  </div>
 </section>
 
-<!-- نقشه مراحل -->
-<section id="map" class="screen">
- <div class="panel">
-  <div class="top">
-   <span>🌸 نقشه آکادمی</span>
-   <span>⭐ <b id="total">۰</b></span>
-  </div>
-  <h2>قلمروهای جادویی</h2>
-  <p class="small">با حل هر معما، مرحله بعدی آزاد می‌شود.</p>
-  <div class="map" id="stages"></div>
-  <button class="secondary" onclick="showHome()">بازگشت به خانه</button>
+<section id="final" class="hidden">
+ <div class="card">
+  <h2>🏆 مرحله پایانی: برگه رمزگشایی</h2>
+  <p>
+   حالا باید نام علمی تمام ترکیب‌ها را بنویسی.
+   به نوع ترکیب، بار یون‌ها و پیشوندهای مولکولی دقت کن.
+  </p>
+  <div id="questions"></div>
+  <button class="primary" onclick="makeResult()">ثبت پاسخ‌ها و مشاهده برگه نهایی</button>
  </div>
 </section>
 
-<!-- صفحه سوال -->
-<section id="quiz" class="screen">
- <div class="panel">
-  <div class="top">
-   <span id="stageName">🌙 مرحله اول</span>
-   <span>⭐ <b id="score">۰</b></span>
-  </div>
-  <div class="progress"><div id="bar"></div></div>
-  <span class="tag" id="number">معمای ۱ از ۱۰</span>
-  <div class="question" id="question"></div>
-  <div class="options" id="options"></div>
-  <div id="feedback"></div>
-  <button id="next" class="primary" style="display:none" onclick="nextQuestion()">ادامه مأموریت ✨</button>
-  <button class="secondary" onclick="showMap()">خروج از مرحله</button>
+<section id="report" class="hidden">
+ <div class="result" id="paper">
+  <h2 style="text-align:center">🧪 برگه نهایی مأموریت علمی</h2>
+  <p id="reportName"></p>
+  <p id="reportDate"></p>
+  <hr>
+  <div id="reportAnswers"></div>
+  <hr>
+  <h3 id="score" style="text-align:center"></h3>
+  <p style="text-align:center">آزمایشگاه نام‌گذاری | شیمی دهم</p>
+  <p style="text-align:center">پایان مأموریت 💜</p>
  </div>
+ <button class="primary no-print" onclick="window.print()">📸 چاپ یا ذخیره برگه نهایی</button>
+ <button class="primary secondary no-print" onclick="location.reload()">شروع دوباره</button>
 </section>
 
-<!-- پایان -->
-<section id="end" class="screen">
- <div class="panel hero">
-  <div style="font-size:70px">🏆</div>
-  <h1>ملکه دنیای اتم‌ها!</h1>
-  <p>تو توانستی رمزهای جدول تناوبی را کشف کنی.</p>
-  <div class="stars" id="finalStars"></div>
-  <h2 id="finalScore"></h2>
-  <p id="rank"></p>
-  <button class="primary" onclick="restart()">🔄 شروع دوباره</button>
-  <button class="secondary" onclick="showMap()">دیدن نقشه</button>
- </div>
-</section>
-
-<div class="footer">💜 آکادمی جادویی اتم‌ها | شیمی دهم 💜</div>
+<div class="footer">CHEMISTRY LAB • GRADE 10</div>
 </div>
 
 <script>
-const questions=[
+const stages=[
 {
-stage:"🌷 باغ آرایش الکترونی",
-q:"اتم اکسیژن ۸ الکترون دارد. کدام آرایش الکترونی برای آن درست است؟",
-o:["۱s² ۲s² ۲p⁴","۱s² ۲s⁴ ۲p²","۱s² ۲p⁶","۱s² ۲s² ۲p⁶"],
-a:0,
-e:"در اکسیژن ابتدا زیرلایه ۱s با دو الکترون، سپس ۲s با دو الکترون و در نهایت ۲p با چهار الکترون پر می‌شود. مجموع الکترون‌ها ۸ است."
+ title:"مرحله اول | ترکیب‌های یونی معمولی",
+ icon:"⚡",
+ desc:"در این مرحله باید ترکیب‌های یونی را شناسایی کنی. ابتدا نام کاتیون و سپس نام آنیون را بنویس.",
+ tip:"نکته: در ترکیب‌های یونی معمولی از پیشوندهای مولکولی استفاده نمی‌کنیم.",
+ formulas:["NaCl","MgO","CaF₂","Al₂O₃","K₂S","Li₃N","BaF₂","Mg₃N₂"]
 },
 {
-stage:"🌙 قصر لایه‌ها",
-q:"دو عنصر در یک دوره جدول تناوبی قرار دارند. کدام ویژگی در آرایش الکترونی آن‌ها مشترک است؟",
-o:["تعداد الکترون‌های ظرفیت","تعداد لایه‌های اشغال‌شده","تعداد کل الکترون‌ها","تعداد زیرلایه‌های پرشده"],
-a:1,
-e:"شماره دوره نشان‌دهنده تعداد لایه‌های الکترونی اشغال‌شده در اتم است. بنابراین عناصر یک دوره تعداد لایه‌های اشغال‌شده یکسانی دارند."
+ title:"مرحله دوم | فلزات چندظرفیتی",
+ icon:"🔩",
+ desc:"آهن، مس و کروم وارد آزمایشگاه شده‌اند! عدد اکسایش فلز را مشخص کن و نام درست ترکیب را بنویس.",
+ tip:"نکته: عدد اکسایش فلز با عدد رومی داخل پرانتز مشخص می‌شود.",
+ formulas:["FeCl₂","FeCl₃","FeO","Fe₂O₃","Cu₂O","CuO","CrCl₃","Cr₂O₃"]
 },
 {
-stage:"💎 معدن الکترون ظرفیت",
-q:"عنصری آرایش الکترونی ۱s² ۲s² ۲p⁶ ۳s² ۳p⁵ دارد. این عنصر در کدام گروه قرار می‌گیرد؟",
-o:["گروه ۲","گروه ۱۵","گروه ۱۷","گروه ۱۸"],
-a:2,
-e:"لایه ظرفیت این عنصر ۳s² ۳p⁵ است؛ یعنی ۷ الکترون ظرفیت دارد. پس در گروه ۱۷ قرار می‌گیرد."
+ title:"مرحله سوم | ترکیب‌های مولکولی دوتایی",
+ icon:"🧬",
+ desc:"این بار با ترکیب دو نافلز روبه‌رو هستی. تعداد اتم‌ها و پیشوند مناسب را فراموش نکن.",
+ tip:"پیشوندها: مونو، دی، تری، تترا، پنتا و هگزا.",
+ formulas:["CO₂","CO","SO₂","SO₃","N₂O₃","N₂O₅","PCl₃","SF₆"]
 },
 {
-stage:"🦋 پل عبور از دوره‌ها",
-q:"چرا سدیم و پتاسیم در یک گروه جدول تناوبی قرار دارند؟",
-o:["چون عدد اتمی برابر دارند","چون تعداد لایه‌های یکسان دارند","چون هر دو یک الکترون ظرفیت دارند","چون جرم اتمی آن‌ها برابر است"],
-a:2,
-e:"سدیم و پتاسیم هر دو یک الکترون در لایه ظرفیت دارند. همین شباهت در آرایش الکترونی لایه آخر، موجب قرار گرفتن آن‌ها در یک گروه و شباهت خواص شیمیایی‌شان می‌شود."
-},
-{
-stage:"🔮 تالار زیرلایه‌ها",
-q:"حداکثر چند الکترون می‌توانند در یک زیرلایه p جای بگیرند؟",
-o:["۲","۴","۶","۱۰"],
-a:2,
-e:"زیرلایه p شامل سه اوربیتال است. هر اوربیتال حداکثر دو الکترون دارد؛ پس ظرفیت زیرلایه p برابر ۶ الکترون است."
-},
-{
-stage:"🪄 معمای سیلیکون",
-q:"آرایش الکترونی سیلیسیم با عدد اتمی ۱۴ برابر ۲،۸،۴ است. کدام نتیجه درست است؟",
-o:["دوره دوم، گروه ۱۴","دوره سوم، گروه ۱۴","دوره سوم، گروه ۴","دوره چهارم، گروه ۱۴"],
-a:1,
-e:"سه لایه اشغال‌شده نشان‌دهنده دوره سوم است. چهار الکترون ظرفیت در عناصر اصلی نشان‌دهنده گروه ۱۴ است."
-},
-{
-stage:"🌟 آزمایشگاه اوربیتال",
-q:"در سه اوربیتال هم‌انرژی زیرلایه 2p، سه الکترون قرار می‌گیرند. طبق قاعده هوند، آرایش درست کدام است؟",
-o:["دو الکترون در یک اوربیتال و یک اوربیتال خالی","هر سه الکترون در سه اوربیتال جداگانه","هر سه الکترون در یک اوربیتال","دو اوربیتال خالی و یک اوربیتال با سه الکترون"],
-a:1,
-e:"طبق قاعده هوند، اوربیتال‌های هم‌انرژی ابتدا به صورت تک‌الکترونی و با اسپین موازی پر می‌شوند."
-},
-{
-stage:"💜 رمز عنصر ناشناس",
-q:"عنصری در دوره سوم و گروه ۱۷ قرار دارد. کدام آرایش لایه‌ای به آن تعلق دارد؟",
-o:["۲،۸،۱","۲،۸،۲","۲،۸،۷","۲،۸،۸"],
-a:2,
-e:"دوره سوم یعنی سه لایه اشغال‌شده و گروه ۱۷ در عناصر اصلی یعنی هفت الکترون ظرفیت. آرایش آن ۲،۸،۷ است؛ این عنصر کلر است."
-},
-{
-stage:"👑 قصر جدول تناوبی",
-q:"کدام توضیح، دلیل شباهت شیمیایی عناصر یک گروه اصلی را بهتر بیان می‌کند؟",
-o:["جرم اتمی آن‌ها برابر است","تعداد پروتون‌های آن‌ها برابر است","آرایش الکترونی لایه ظرفیت مشابهی دارند","تعداد لایه‌های آن‌ها برابر است"],
-a:2,
-e:"رفتار شیمیایی عناصر تا حد زیادی به الکترون‌های لایه ظرفیت وابسته است. عناصر یک گروه اصلی آرایش مشابهی در لایه ظرفیت دارند."
-},
-{
-stage:"🌌 نبرد نهایی",
-q:"عنصر X دارای آرایش الکترونی ۱s² ۲s² ۲p⁶ ۳s² ۳p¹ است. اگر یک عنصر در همان دوره و گروه ۱۷ باشد، کدام آرایش به آن تعلق دارد؟",
-o:[
-"۱s² ۲s² ۲p⁶ ۳s² ۳p⁵",
-"۱s² ۲s² ۲p⁶ ۳s²",
-"۱s² ۲s² ۲p⁶ ۳s¹",
-"۱s² ۲s² ۲p⁶ ۳s² ۳p⁶"
-],
-a:0,
-e:"عنصر X آلومینیم است و در دوره سوم قرار دارد. عنصر گروه ۱۷ همین دوره، کلر است که آرایش آن ۱s² ۲s² ۲p⁶ ۳s² ۳p⁵ خواهد بود."
+ title:"مرحله چهارم | نبرد نهایی",
+ icon:"👑",
+ desc:"این مرحله سخت‌ترین بخش مأموریت است! ترکیب‌های یونی و مولکولی با هم مخلوط شده‌اند. ابتدا نوع ترکیب را تشخیص بده و سپس نام‌گذاری کن.",
+ tip:"نکته: قبل از نام‌گذاری، مشخص کن ترکیب یونی است یا مولکولی.",
+ formulas:["KBr","FeBr₃","CuCl","Cr₂S₃","NO₂","P₂O₃"]
 }
 ];
 
-const names=[
-"باغ آرایش الکترونی","قصر لایه‌ها","معدن الکترون ظرفیت",
-"پل عبور از دوره‌ها","تالار زیرلایه‌ها","معمای سیلیکون",
-"آزمایشگاه اوربیتال","رمز عنصر ناشناس","قصر جدول تناوبی","نبرد نهایی"
-];
-const icons=["🌷","🌙","💎","🦋","🔮","🪄","🌟","💜","👑","🌌"];
-let unlocked=1,done=[],score=0,current=0,answered=false;
+let current=0;
+let studentName="";
 
-function fa(n){return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])}
-function screen(id){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
+function begin(){
+ studentName=document.getElementById("student").value.trim();
+ if(!studentName){
+  alert("ابتدا نام و نام خانوادگی خود را وارد کن.");
+  return;
+ }
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ showStage();
 }
-function showHome(){screen('home')}
-function showMap(){
- screen('map');renderMap();
- document.getElementById('total').innerText=fa(score);
+
+function showStage(){
+ const s=stages[current];
+ document.getElementById("stageTitle").innerText=s.title;
+ document.getElementById("icon").innerText=s.icon;
+ document.getElementById("stageDescription").innerText=s.desc;
+ document.getElementById("tip").innerText="💡 "+s.tip;
+ document.getElementById("formulas").innerHTML=
+ s.formulas.map(f=>`<span class="formula">${f}</span>`).join("");
+ document.getElementById("stageCount").innerText=
+ `مرحله ${current+1} از ۴ | ${s.formulas.length} فرمول`;
+ document.getElementById("stageProgress").innerText=
+ `پیشرفت مأموریت: ${current+1} / ۴`;
+ document.getElementById("bar").style.width=
+ ((current+1)/4*100)+"%";
+ document.getElementById("nextButton").innerText=
+ current===3?"🏁 ورود به برگه نهایی":"مرحله بعد ←";
 }
-function renderMap(){
- document.getElementById('stages').innerHTML=questions.map((q,i)=>{
- let lock=i>=unlocked&&!done.includes(i);
- return `<div class="stage ${lock?'locked':''} ${done.includes(i)?'done':''}"
- onclick="${lock?'':`start(${i})`}">
- <span>${done.includes(i)?'⭐':lock?'🔒':icons[i]}</span>
- <b>مرحله ${fa(i+1)}</b>
- <small>${names[i]}</small>
- </div>`;
- }).join('');
-}
-function start(i){
- current=i;answered=false;screen('quiz');renderQuestion();
-}
-function renderQuestion(){
- let q=questions[current];
- document.getElementById('stageName').innerText=q.stage;
- document.getElementById('number').innerText=`معمای ${fa(current+1)} از ${fa(10)}`;
- document.getElementById('score').innerText=fa(score);
- document.getElementById('bar').style.width=(current/10*100)+'%';
- document.getElementById('question').innerText=q.q;
- document.getElementById('feedback').className='';
- document.getElementById('feedback').innerHTML='';
- document.getElementById('next').style.display='none';
- document.getElementById('options').innerHTML=q.o.map((v,i)=>
- `<button class="option" onclick="answer(${i})">${['الف','ب','ج','د'][i]}) ${v}</button>`
- ).join('');
-}
-function answer(i){
- if(answered)return;
- answered=true;
- let q=questions[current];
- let buttons=document.querySelectorAll('.option');
- buttons.forEach((b,j)=>{
- b.disabled=true;
- if(j===q.a)b.classList.add('correct');
- else if(j===i)b.classList.add('wrong');
- });
- let ok=i===q.a;
- if(ok)score++;
- document.getElementById('score').innerText=fa(score);
- let fb=document.getElementById('feedback');
- fb.innerHTML=(ok?'🌸 آفرین! پاسخ درست است.':'💗 این بار درست نبود!')+
- '<br><strong>پاسخ صحیح: '+q.o[q.a]+'</strong><br>'+q.e;
- fb.classList.add('show');
- document.getElementById('next').style.display='block';
- document.getElementById('next').innerText=current===9?'مشاهده نتیجه نهایی 🏆':'رفتن به مرحله بعد ✨';
-}
-function nextQuestion(){
- done.push(current);
- unlocked=Math.max(unlocked,Math.min(10,current+2));
- if(current===9){
- screen('end');
- document.getElementById('finalScore').innerText=fa(score)+' از ۱۰';
- document.getElementById('finalStars').innerText='★ '.repeat(score)+'☆ '.repeat(10-score);
- document.getElementById('rank').innerText=
- score>=9?'👑 نابغه بزرگ آکادمی!':score>=7?'🌟 دانشمند افتخارآفرین!':score>=5?'🦋 کاوشگر پرتلاش!':'🌷 با تمرین بیشتر، ملکه اتم‌ها می‌شوی!';
+
+function nextStage(){
+ current++;
+ if(current<4){
+  showStage();
  }else{
- showMap();
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("final").classList.remove("hidden");
+  createQuestions();
+  window.scrollTo(0,0);
  }
 }
-function restart(){
- score=0;current=0;unlocked=1;done=[];
- showMap();
+
+function createQuestions(){
+ let html="";
+ let number=0;
+ stages.forEach((s,index)=>{
+  html+=`<h3>${s.title}</h3>`;
+  s.formulas.forEach(f=>{
+   number++;
+   html+=`
+   <div class="question">
+    <div class="question-number">سؤال ${number}</div>
+    <div style="text-align:center">
+     <span class="formula">${f}</span>
+    </div>
+    <input id="ans${number}" placeholder="نام علمی ترکیب را بنویس...">
+   </div>`;
+  });
+ });
+ document.getElementById("questions").innerHTML=html;
+}
+
+function makeResult(){
+ let count=0;
+ let number=0;
+ let answers="";
+ stages.forEach(s=>{
+  answers+=`<h3>${s.title}</h3>`;
+  s.formulas.forEach(f=>{
+   number++;
+   const value=document.getElementById("ans"+number).value.trim();
+   if(value)count++;
+   answers+=`
+   <div class="answer-row">
+    <span>${number}. ${f}</span>
+    <div>${escapeHTML(value||"پاسخ ثبت نشده است")}</div>
+   </div>`;
+  });
+ });
+ document.getElementById("reportName").innerText=
+ "نام دانش‌آموز: "+studentName;
+ document.getElementById("reportDate").innerText=
+ "تاریخ: "+new Date().toLocaleDateString("fa-IR");
+ document.getElementById("reportAnswers").innerHTML=answers;
+ document.getElementById("score").innerText=
+ `امتیاز تکمیل پاسخ‌ها: ${count*10} از ۳۰۰`;
+ document.getElementById("final").classList.add("hidden");
+ document.getElementById("report").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+function escapeHTML(str){
+ return str.replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+ });
 }
 </script>
 </body>
