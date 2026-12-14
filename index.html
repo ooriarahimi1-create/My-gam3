@@ -3,220 +3,189 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ماموریت نام‌گذاری شیمی</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چالش حرفه‌ای نام‌گذاری شیمی</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Tahoma,Arial,sans-serif;
- background:radial-gradient(circle at top,#39245f,#130e25 65%);
- color:#fff;min-height:100vh;padding:18px
-}
-.container{max-width:760px;margin:auto}
-header{text-align:center;padding:18px 8px}
-h1{color:#e3c5ff;font-size:27px;margin:8px}
-.subtitle{color:#cbb8e8;line-height:2}
-.panel{
- background:#211837;border:1px solid #684a8e;
- border-radius:20px;padding:20px;margin:15px 0;
- box-shadow:0 8px 25px #08051180
-}
-input{
- width:100%;padding:14px;border-radius:12px;
- border:1px solid #9272b8;background:#160f26;
- color:white;font-size:16px;margin:10px 0
-}
-button{
- border:0;border-radius:12px;padding:14px 18px;
- font-size:15px;font-weight:bold;cursor:pointer;
- font-family:inherit
-}
-.primary{background:#c49aff;color:#20132f;width:100%;margin-top:12px}
-.option{
- display:block;width:100%;text-align:right;
- margin:10px 0;background:#302448;color:white;
- border:1px solid #755b96;line-height:1.8
-}
-.option:disabled{opacity:.8;cursor:default}
-.option:hover:not(:disabled){background:#493466}
-.correct{background:#176447!important;border-color:#54e2a9!important}
-.wrong{background:#742d50!important;border-color:#ff8ab1!important}
-.muted{color:#c6b7dc;font-size:13px;line-height:2}
+body{margin:0;padding:16px;background:radial-gradient(circle at top,#43245f,#130d23 70%);color:white;font-family:Tahoma,Arial}
+main{max-width:760px;margin:auto}
+header{text-align:center;padding:20px 5px}
+h1{color:#e5caff;font-size:25px}
+.panel{background:#211735;border:1px solid #755394;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 8px 25px #0005}
+input{width:100%;padding:14px;background:#160f25;color:white;border:1px solid #9976b9;border-radius:12px;font-size:16px}
+button{font-family:inherit;cursor:pointer}
+.primary{width:100%;padding:14px;border:0;border-radius:12px;background:#d0a8ff;color:#241535;font-weight:bold;font-size:16px;margin-top:12px}
+.option{display:block;width:100%;text-align:right;margin:10px 0;padding:14px;border-radius:12px;background:#332448;color:white;border:1px solid #775b97;font-size:15px;line-height:1.8}
+.option:hover:not(:disabled){background:#51366d}
+.option:disabled{cursor:default;opacity:.85}
+.correct{background:#175c43!important;border-color:#65e6b3!important}
+.wrong{background:#762b4c!important;border-color:#ff9cbe!important}
 .stats{display:flex;gap:8px;flex-wrap:wrap}
-.stat{flex:1;min-width:100px;background:#302448;padding:12px;border-radius:12px;text-align:center}
-.stat b{display:block;color:#e4c6ff;font-size:20px;margin-top:5px}
-.progress{height:10px;background:#49365e;border-radius:20px;overflow:hidden;margin:14px 0}
-.bar{height:100%;width:0;background:linear-gradient(90deg,#ad7aff,#f0b8ff);transition:.3s}
-#feedback{padding:14px;border-radius:12px;margin-top:14px;line-height:2;display:none}
-.good{background:#164b3b;color:#c7ffe8}
-.bad{background:#57263f;color:#ffe0eb}
+.stat{flex:1;min-width:90px;background:#332448;border-radius:12px;padding:12px;text-align:center;color:#d7c4ec}
+.stat b{display:block;font-size:21px;color:#fff;margin-top:5px}
+.progress{height:9px;background:#4a365e;border-radius:20px;overflow:hidden;margin:14px 0}
+.bar{height:100%;background:linear-gradient(90deg,#a66bff,#f0c1ff);width:0}
+#feedback{display:none;padding:14px;border-radius:12px;line-height:2;margin-top:12px}
+.good{background:#164b3b;color:#d1ffec}
+.bad{background:#57243c;color:#ffe0ec}
 .hidden{display:none}
-.stage{color:#e4c6ff;font-weight:bold}
-#result{line-height:2}
-.smallbtn{background:#49365e;color:white;margin-top:10px}
+.muted{color:#c8b7dc;font-size:13px;line-height:2}
+.formula{font-size:32px;color:#e8caff;text-align:center;margin:20px}
+.stage{color:#dfbdff;font-weight:bold}
 footer{text-align:center;color:#a997c4;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
-<div class="container">
+<main>
 <header>
-<div style="font-size:42px">⚗️</div>
-<h1>ماموریت نام‌گذاری شیمی</h1>
-<div class="subtitle">آزمایشگاه رمزآلود عناصر | پایه دهم<br>
-۳۰ چالش برای باز کردن قفل نهایی!</div>
+<div style="font-size:45px">⚗️</div>
+<h1>CHALLENGE LAB</h1>
+<div class="muted">چالش حرفه‌ای نام‌گذاری و فرمول‌نویسی شیمی دهم</div>
+<p style="color:#d6b9f4">۳۰ امتیاز برای فتح آزمایشگاه!</p>
 </header>
 
 <section class="panel" id="start">
 <h2>🔐 ورود به آزمایشگاه</h2>
-<p class="muted">نام خود را وارد کن و برای شروع ماموریت آماده شو.</p>
+<p class="muted">نام خود را وارد کن و برای شروع چالش آماده شو.</p>
 <input id="student" placeholder="نام و نام خانوادگی">
-<button class="primary" onclick="startGame()">شروع ماموریت 🚀</button>
+<button class="primary" onclick="startGame()">شروع مأموریت 🚀</button>
 </section>
 
 <section class="panel hidden" id="game">
 <div class="stats">
 <div class="stat">مرحله<b id="stageNo">۱</b></div>
-<div class="stat">سؤال<b id="qNo">۱ از ۳۰</b></div>
+<div class="stat">سؤال<b id="qNo">۱</b></div>
 <div class="stat">امتیاز<b id="score">۰</b></div>
 </div>
 <div class="progress"><div class="bar" id="bar"></div></div>
-<p class="stage" id="stageTitle"></p>
-<h2 id="question"></h2>
-<p class="muted" id="instruction">نام درست این ترکیب را انتخاب کن:</p>
+<div class="stage" id="stageTitle"></div>
+<div class="formula" id="question"></div>
+<p class="muted" id="instruction"></p>
 <div id="options"></div>
 <div id="feedback"></div>
-<button class="primary hidden" id="next" onclick="nextQuestion()">سؤال بعدی ←</button>
+<button class="primary hidden" id="next" onclick="nextQuestion()">ادامه ←</button>
 </section>
 
 <section class="panel hidden" id="finish">
-<div style="text-align:center;font-size:45px">🏆</div>
-<h2 style="text-align:center;color:#e4c6ff">ماموریت به پایان رسید!</h2>
-<div id="result"></div>
-<button class="primary" onclick="window.print()">📸 چاپ یا ذخیره کارنامه</button>
-<button class="smallbtn" onclick="location.reload()">شروع دوباره</button>
+<h2 style="text-align:center;color:#e5caff">🏆 پایان مأموریت</h2>
+<div id="result" style="line-height:2"></div>
+<button class="primary" onclick="window.print()">ذخیره یا چاپ کارنامه</button>
+<button class="primary" onclick="location.reload()">شروع دوباره</button>
 </section>
-<footer>CHEMISTRY LAB • ماموریت نام‌گذاری</footer>
-</div>
+<footer>CHEMISTRY LAB • Grade 10</footer>
+</main>
 
 <script>
-const questions = [
-{stage:1,formula:"NaCl",answer:"سدیم کلرید",opts:["سدیم کلرید","سدیم کلرات","کلر سدیم","سدیم اکسید"],why:"سدیم یون مثبت و کلر یون منفی می‌سازد؛ نام کاتیون ابتدا و نام آنیون پس از آن می‌آید."},
-{stage:1,formula:"MgO",answer:"منیزیم اکسید",opts:["منیزیم اکسید","منیزیم پراکسید","اکسیژن منیزیم","منیزیم کلرید"],why:"منیزیم کاتیون و اکسیژن آنیون اکسید است."},
-{stage:1,formula:"CaF₂",answer:"کلسیم فلوئورید",opts:["کلسیم فلوئورید","کلسیم فلوئرات","فلوئور کلسیم","کلسیم اکسید"],why:"کلسیم یون مثبت و فلوئور یون منفی تشکیل می‌دهد."},
-{stage:1,formula:"Al₂O₃",answer:"آلومینیم اکسید",opts:["آلومینیم اکسید","آلومینیم اکسالات","اکسید آلومینیم (III)","آلومینیم کلرید"],why:"آلومینیم و اکسیژن ترکیب یونی آلومینیم اکسید را می‌سازند."},
-{stage:1,formula:"K₂S",answer:"پتاسیم سولفید",opts:["پتاسیم سولفید","پتاسیم سولفیت","گوگرد پتاسیم","پتاسیم اکسید"],why:"یون منفی گوگرد در این ترکیب سولفید نام دارد."},
-{stage:1,formula:"Li₃N",answer:"لیتیم نیترید",opts:["لیتیم نیترید","لیتیم نیترات","نیتروژن لیتیم","لیتیم اکسید"],why:"نیتروژن در ترکیب یونی دوتایی، نیترید نامیده می‌شود."},
-{stage:1,formula:"BaF₂",answer:"باریم فلوئورید",opts:["باریم فلوئورید","باریم فلوئرات","فلوئور باریم","باریم کلرید"],why:"باریم کاتیون و فلوئور آنیون فلوئورید است."},
-{stage:1,formula:"Mg₃N₂",answer:"منیزیم نیترید",opts:["منیزیم نیترید","منیزیم نیترات","نیتروژن منیزیم","منیزیم سولفید"],why:"در این ترکیب، یون منفی نیتروژن نیترید نام دارد."},
-
-{stage:2,formula:"FeCl₂",answer:"آهن (II) کلرید",opts:["آهن (II) کلرید","آهن (III) کلرید","آهن کلرات","آهن اکسید"],why:"هر کلرید بار ۱− دارد؛ دو کلرید مجموعاً ۲− هستند، پس آهن بار ۲+ دارد."},
-{stage:2,formula:"FeCl₃",answer:"آهن (III) کلرید",opts:["آهن (III) کلرید","آهن (II) کلرید","آهن کلرات","آهن سولفید"],why:"سه یون کلرید مجموعاً ۳− دارند؛ پس بار آهن ۳+ است."},
-{stage:2,formula:"FeO",answer:"آهن (II) اکسید",opts:["آهن (II) اکسید","آهن (III) اکسید","آهن پراکسید","آهن کلرید"],why:"بار یون اکسید ۲− است؛ بنابراین آهن در این ترکیب ۲+ است."},
-{stage:2,formula:"Fe₂O₃",answer:"آهن (III) اکسید",opts:["آهن (III) اکسید","آهن (II) اکسید","آهن سولفید","آهن کلرات"],why:"سه اکسیژن مجموعاً ۶− دارند؛ دو آهن باید مجموعاً ۶+ داشته باشند، پس هر آهن ۳+ است."},
-{stage:2,formula:"Cu₂O",answer:"مس (I) اکسید",opts:["مس (I) اکسید","مس (II) اکسید","مس کلرید","مس سولفید"],why:"اکسیژن ۲− است و دو اتم مس باید مجموعاً ۲+ باشند؛ پس هر مس ۱+ است."},
-{stage:2,formula:"CuO",answer:"مس (II) اکسید",opts:["مس (II) اکسید","مس (I) اکسید","مس سولفید","مس کلرات"],why:"اکسیژن ۲− است؛ پس مس در این ترکیب بار ۲+ دارد."},
-{stage:2,formula:"CrCl₃",answer:"کروم (III) کلرید",opts:["کروم (III) کلرید","کروم (II) کلرید","کروم کلرات","کروم اکسید"],why:"سه کلرید بار مجموع ۳− دارند؛ بار کروم ۳+ است."},
-{stage:2,formula:"Cr₂O₃",answer:"کروم (III) اکسید",opts:["کروم (III) اکسید","کروم (II) اکسید","کروم سولفید","کروم کلرید"],why:"سه اکسیژن مجموعاً ۶− و دو کروم مجموعاً ۶+ دارند؛ پس عدد اکسایش کروم ۳+ است."},
-
-{stage:3,formula:"CO₂",answer:"کربن دی‌اکسید",opts:["کربن دی‌اکسید","کربن مونوکسید","دی‌کربن اکسید","کربن تری‌اکسید"],why:"دو اتم اکسیژن داریم؛ پیشوند دی به معنی دو است."},
-{stage:3,formula:"CO",answer:"کربن مونوکسید",opts:["کربن مونوکسید","کربن دی‌اکسید","کربن تری‌اکسید","مونوکربن اکسید"],why:"یک اتم اکسیژن داریم؛ در نام‌گذاری مولکولی از مونوکسید استفاده می‌شود."},
-{stage:3,formula:"SO₂",answer:"گوگرد دی‌اکسید",opts:["گوگرد دی‌اکسید","گوگرد تری‌اکسید","گوگرد مونوکسید","دی‌گوگرد اکسید"],why:"در این ترکیب دو اتم اکسیژن وجود دارد؛ پس دی‌اکسید است."},
-{stage:3,formula:"SO₃",answer:"گوگرد تری‌اکسید",opts:["گوگرد تری‌اکسید","گوگرد دی‌اکسید","گوگرد مونوکسید","تری‌گوگرد اکسید"],why:"سه اتم اکسیژن داریم؛ پیشوند تری به معنی سه است."},
-{stage:3,formula:"N₂O₃",answer:"دی‌نیتروژن تری‌اکسید",opts:["دی‌نیتروژن تری‌اکسید","نیتروژن دی‌اکسید","دی‌نیتروژن مونوکسید","تری‌نیتروژن دی‌اکسید"],why:"دو نیتروژن = دی‌نیتروژن و سه اکسیژن = تری‌اکسید."},
-{stage:3,formula:"N₂O₅",answer:"دی‌نیتروژن پنتااکسید",opts:["دی‌نیتروژن پنتااکسید","نیتروژن تری‌اکسید","دی‌نیتروژن تری‌اکسید","پنتانیتروژن اکسید"],why:"دو نیتروژن و پنج اکسیژن داریم؛ پنتا به معنی پنج است."},
-{stage:3,formula:"PCl₃",answer:"فسفر تری‌کلرید",opts:["فسفر تری‌کلرید","فسفر دی‌کلرید","فسفر مونوکلرید","تری‌فسفر کلرید"],why:"سه اتم کلر داریم؛ بنابراین تری‌کلرید نامیده می‌شود."},
-{stage:3,formula:"SF₆",answer:"گوگرد هگزافلوئورید",opts:["گوگرد هگزافلوئورید","گوگرد تری‌فلوئورید","گوگرد پنتافلوئورید","هگزگوگرد فلوئورید"],why:"شش اتم فلوئور داریم؛ پیشوند هگزا به معنی شش است."},
-
-{stage:4,formula:"NO₂",answer:"نیتروژن دی‌اکسید",opts:["نیتروژن دی‌اکسید","نیتروژن مونوکسید","دی‌نیتروژن اکسید","نیتروژن تری‌اکسید"],why:"یک نیتروژن و دو اکسیژن داریم؛ پس دی‌اکسید است."},
-{stage:4,formula:"CuCl",answer:"مس (I) کلرید",opts:["مس (I) کلرید","مس (II) کلرید","مس کلرات","مس اکسید"],why:"کلرید بار ۱− دارد؛ پس مس در این ترکیب بار ۱+ دارد."},
-{stage:4,formula:"FeBr₃",answer:"آهن (III) برمید",opts:["آهن (III) برمید","آهن (II) برمید","آهن برومات","آهن اکسید"],why:"سه برمید مجموعاً ۳− دارند؛ پس آهن ۳+ است."},
-{stage:4,formula:"Cr₂S₃",answer:"کروم (III) سولفید",opts:["کروم (III) سولفید","کروم (II) سولفید","کروم سولفیت","کروم اکسید"],why:"سه سولفید مجموعاً ۶− دارند؛ دو کروم باید مجموعاً ۶+ داشته باشند."},
-{stage:4,formula:"P₂O₃",answer:"دی‌فسفر تری‌اکسید",opts:["دی‌فسفر تری‌اکسید","فسفر دی‌اکسید","دی‌فسفر پنتااکسید","تری‌فسفر اکسید"],why:"دو اتم فسفر و سه اتم اکسیژن داریم؛ دی یعنی دو و تری یعنی سه."},
-{stage:4,formula:"N₂O",answer:"دی‌نیتروژن مونوکسید",opts:["دی‌نیتروژن مونوکسید","نیتروژن دی‌اکسید","دی‌نیتروژن دی‌اکسید","نیتروژن تری‌اکسید"],why:"دو نیتروژن و یک اکسیژن داریم؛ پس دی‌نیتروژن مونوکسید است."}
+const data=[
+[
+["فرمول ترکیبی از یون‌های Fe³⁺ و O²⁻ چیست؟","Fe₂O₃",["FeO","Fe₂O₃","Fe₃O₂","FeO₃"],"برای خنثی شدن بارها، دو آهن با بار مجموع ۶+ و سه اکسیژن با بار مجموع ۶− لازم است."],
+["نام درست Fe₃O₄ کدام است؟","آهن (II,III) اکسید",["آهن (II) اکسید","آهن (III) اکسید","آهن (II,III) اکسید","آهن تری‌اکسید"],"این ترکیب دارای آهن با دو عدد اکسایش متفاوت است. این سؤال فراتر از نام‌گذاری ساده آهن (II) و آهن (III) است."],
+["فرمول مس (II) سولفید کدام است؟","CuS",["Cu₂S","CuS","CuS₂","Cu₂S₃"],"مس ۲+ و سولفید ۲− هستند؛ نسبت یون‌ها یک به یک است."],
+["نام درست Cr₂O₃ چیست؟","کروم (III) اکسید",["کروم (II) اکسید","کروم (III) اکسید","کروم (VI) اکسید","دی‌کروم تری‌اکسید"],"سه اکسیژن مجموعاً ۶− دارند؛ بنابراین هر کروم ۳+ است."],
+["فرمول آهن (III) سولفید کدام است؟","Fe₂S₃",["FeS","FeS₂","Fe₂S₃","Fe₃S₂"],"دو آهن ۳+ و سه سولفید ۲− بار کل ترکیب را خنثی می‌کنند."],
+["در ترکیب Cu₂O عدد اکسایش مس چند است؟","۱+",["۱+","۲+","۳+","۱−"],"اکسیژن ۲− است؛ پس دو مس روی هم ۲+ و هر مس ۱+ است."],
+["فرمول آلومینیم نیترید چیست؟","AlN",["AlN","Al₂N₃","Al₃N₂","AlN₂"],"آلومینیم ۳+ و نیترید ۳− است؛ نسبت یون‌ها یک به یک است."],
+["نام FeBr₂ چیست؟","آهن (II) برمید",["آهن (III) برمید","آهن (II) برمید","آهن برومات","آهن سولفید"],"دو برمید بار مجموع ۲− دارند؛ آهن باید ۲+ باشد."]
+],
+[
+["فرمول دی‌نیتروژن پنتااکسید چیست؟","N₂O₅",["NO₅","N₂O₃","N₂O₅","N₅O₂"],"دی یعنی دو اتم نیتروژن و پنتا یعنی پنج اتم اکسیژن."],
+["نام N₂O₃ کدام است؟","دی‌نیتروژن تری‌اکسید",["نیتروژن تری‌اکسید","دی‌نیتروژن تری‌اکسید","دی‌نیتروژن پنتااکسید","تری‌نیتروژن دی‌اکسید"],"دو نیتروژن و سه اکسیژن داریم."],
+["فرمول گوگرد هگزافلوئورید چیست؟","SF₆",["SF₄","S₂F₆","SF₆","SF₃"],"هگزا به معنی شش است؛ پس شش اتم فلوئور داریم."],
+["نام PCl₃ چیست؟","فسفر تری‌کلرید",["فسفر مونوکلرید","فسفر تری‌کلرید","دی‌فسفر کلرید","فسفر پنتاکلرید"],"سه اتم کلر در ترکیب وجود دارد؛ پیشوند تری استفاده می‌شود."],
+["فرمول کربن مونوکسید کدام است؟","CO",["CO₂","C₂O","CO","C₂O₃"],"مونوکسید یعنی یک اتم اکسیژن."],
+["نام SO₃ چیست؟","گوگرد تری‌اکسید",["گوگرد مونوکسید","گوگرد دی‌اکسید","گوگرد تری‌اکسید","دی‌گوگرد اکسید"],"سه اتم اکسیژن در ترکیب وجود دارد."],
+["فرمول دی‌فسفر تری‌اکسید چیست؟","P₂O₃",["PO₃","P₂O₃","P₃O₂","P₂O₅"],"دی‌فسفر یعنی دو فسفر و تری‌اکسید یعنی سه اکسیژن."],
+["نام Cl₂O₇ کدام است؟","دی‌کلر هپتااکسید",["کلر هپتااکسید","دی‌کلر هپتااکسید","دی‌کلر پنتااکسید","هپتا‌کلر دی‌اکسید"],"دو کلر و هفت اکسیژن داریم؛ هپتا به معنی هفت است."]
+],
+[
+["فرمول ترکیب حاصل از Mg²⁺ و N³⁻ چیست؟","Mg₃N₂",["MgN","Mg₂N₃","Mg₃N₂","MgN₂"],"سه منیزیم مجموعاً ۶+ و دو نیترید مجموعاً ۶− ایجاد می‌کنند."],
+["نام ترکیب Al₂S₃ چیست؟","آلومینیم سولفید",["آلومینیم سولفیت","آلومینیم سولفید","آلومینیم سولفات","آلومینیم اکسید"],"در ترکیب دوتایی، گوگرد به صورت آنیون سولفید نامیده می‌شود."],
+["فرمول کلسیم فسفید چیست؟","Ca₃P₂",["CaP","Ca₂P₃","Ca₃P₂","CaP₂"],"کلسیم ۲+ و فسفید ۳− است؛ با جابه‌جایی قدر مطلق بارها، Ca₃P₂ به دست می‌آید."],
+["نام CuCl₂ چیست؟","مس (II) کلرید",["مس (I) کلرید","مس (II) کلرید","مس کلرات","مس اکسید"],"دو کلرید مجموعاً ۲− دارند؛ پس مس ۲+ است."],
+["فرمول کروم (III) سولفید کدام است؟","Cr₂S₃",["CrS","Cr₂S₃","Cr₃S₂","CrS₂"],"دو کروم ۳+ و سه سولفید ۲− بارها را خنثی می‌کنند."],
+["در Fe₂O₃ مجموع بار منفی اکسیژن‌ها چقدر است؟","۶−",["۲−","۳−","۴−","۶−"],"سه اکسیژن با بار ۲−، مجموعاً بار ۶− ایجاد می‌کنند."],
+["فرمول لیتیم اکسید چیست؟","Li₂O",["LiO","Li₂O","LiO₂","Li₃O"],"لیتیم ۱+ و اکسیژن ۲− است؛ دو لیتیم برای یک اکسیژن لازم است."],
+["در Ca₃N₂ تعداد کل اتم‌ها در یک واحد فرمولی چند است؟","۵",["۳","۴","۵","۶"],"سه کلسیم و دو نیتروژن داریم؛ مجموعاً پنج اتم."]
+],
+[
+["نام درست N₂O₄ چیست؟","دی‌نیتروژن تترااکسید",["نیتروژن تترااکسید","دی‌نیتروژن تترااکسید","دی‌نیتروژن پنتااکسید","تترا‌نیتروژن دی‌اکسید"],"دو نیتروژن و چهار اکسیژن داریم؛ تترا به معنی چهار است."],
+["فرمول آهن (III) فسفید چیست؟","FeP",["FeP","Fe₂P₃","Fe₃P₂","FeP₂"],"آهن ۳+ و فسفید ۳− هستند؛ نسبت یک به یک است."],
+["کدام فرمول مربوط به مس (I) اکسید است؟","Cu₂O",["CuO","Cu₂O","CuO₂","Cu₂O₃"],"مس ۱+ و اکسیژن ۲− است؛ دو مس برای یک اکسیژن لازم است."],
+["نام SF₄ چیست؟","گوگرد تترافلوئورید",["گوگرد تری‌فلوئورید","گوگرد تترافلوئورید","گوگرد پنتافلوئورید","دی‌گوگرد فلوئورید"],"تترا یعنی چهار؛ پس چهار فلوئور داریم."],
+["فرمول ترکیب حاصل از Al³⁺ و O²⁻ چیست؟","Al₂O₃",["AlO","Al₂O₃","Al₃O₂","AlO₃"],"دو آلومینیم مجموعاً ۶+ و سه اکسیژن مجموعاً ۶− دارند."],
+["در N₂O₅ نسبت تعداد اتم‌های اکسیژن به نیتروژن چقدر است؟","۵ به ۲",["۲ به ۵","۵ به ۲","۱ به ۵","۲ به ۱"],"پنج اکسیژن و دو نیتروژن در فرمول وجود دارد."],
+["فرمول دی‌کلر مونوکسید چیست؟","Cl₂O",["ClO₂","Cl₂O","Cl₂O₃","ClO"],"دی‌کلر یعنی دو کلر و مونوکسید یعنی یک اکسیژن."],
+["نام CrCl₂ چیست؟","کروم (II) کلرید",["کروم (III) کلرید","کروم (II) کلرید","کروم کلرات","کروم اکسید"],"دو کلرید مجموعاً ۲− دارند؛ بنابراین کروم ۲+ است."]
+]
 ];
 
-let index=0, score=0, firstTry=true, done=false;
-let studentName="";
-let firstCorrect=Array(questions.length).fill(false);
+let questions=[],index=0,score=0,firstTry=true,studentName="";
+let firstResults=[];
 
 function fa(n){return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);}
-
+function shuffle(a){return [...a].sort(()=>Math.random()-.5);}
 function startGame(){
  studentName=document.getElementById("student").value.trim();
- if(!studentName){alert("لطفاً نام خود را وارد کن.");return;}
+ if(!studentName){alert("نام خود را وارد کن.");return;}
+ questions=shuffle(data.flat()).map(q=>({q:q[0],answer:q[1],opts:shuffle(q[2]),why:q[3]}));
  document.getElementById("start").classList.add("hidden");
  document.getElementById("game").classList.remove("hidden");
  showQuestion();
 }
-
 function showQuestion(){
+ firstTry=true;
  const q=questions[index];
- firstTry=true;done=false;
- document.getElementById("stageNo").textContent=fa(q.stage);
- document.getElementById("qNo").textContent=fa(index+1)+" از ۳۰";
+ document.getElementById("stageNo").textContent=fa(Math.floor(index/8)+1);
+ document.getElementById("qNo").textContent=fa(index+1)+" از ۳۲";
  document.getElementById("score").textContent=fa(score);
- document.getElementById("bar").style.width=((index)/30*100)+"%";
- const names=["","مرحله اول: ترکیب‌های یونی ساده","مرحله دوم: فلزهای چندظرفیتی","مرحله سوم: ترکیب‌های مولکولی","مرحله چهارم: چالش نهایی"];
- document.getElementById("stageTitle").textContent=names[q.stage];
- document.getElementById("question").innerHTML="فرمول ترکیب: <span style='color:#e7c5ff;font-size:30px'>"+q.formula+"</span>";
+ document.getElementById("bar").style.width=(index/32*100)+"%";
+ const titles=["مرحله اول: فلزهای چندظرفیتی","مرحله دوم: ترکیب‌های مولکولی","مرحله سوم: فرمول‌نویسی یونی","مرحله چهارم: چالش نهایی"];
+ document.getElementById("stageTitle").textContent=titles[Math.floor(index/8)];
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("instruction").textContent="گزینه درست را با دقت انتخاب کن:";
  document.getElementById("feedback").style.display="none";
  document.getElementById("next").classList.add("hidden");
- const area=document.getElementById("options");
- area.innerHTML="";
- q.opts.forEach((opt,i)=>{
+ const area=document.getElementById("options");area.innerHTML="";
+ q.opts.forEach(opt=>{
   const b=document.createElement("button");
-  b.className="option";b.textContent=(i+1)+" ـ "+opt;
-  b.onclick=()=>checkAnswer(i,b);
+  b.className="option";b.textContent=opt;
+  b.onclick=()=>check(opt,b);
   area.appendChild(b);
  });
 }
-
-function checkAnswer(choice,button){
- if(done)return;
- const q=questions[index];
- const feedback=document.getElementById("feedback");
- feedback.style.display="block";
- if(q.opts[choice]===q.answer){
-  done=true;
-  if(firstTry){score++;firstCorrect[index]=true;}
+function check(opt,btn){
+ const q=questions[index],f=document.getElementById("feedback");
+ if(opt===q.answer){
+  if(firstTry){score++;firstResults.push(true);}
   document.querySelectorAll(".option").forEach(b=>b.disabled=true);
-  button.classList.add("correct");
-  feedback.className="good";
-  feedback.innerHTML="<b>آفرین! پاسخ درست است 🌟</b><br>"+q.why+
-   (firstTry?"<br>یک امتیاز گرفتی!":"<br>این بار درست پاسخ دادی؛ امتیاز سؤال اول حفظ می‌شود.");
+  btn.classList.add("correct");
+  f.className="good";f.style.display="block";
+  f.innerHTML="<b>درست است! 🌟</b><br>"+q.why+"<br>"+(firstTry?"یک امتیاز گرفتی!":"پاسخ درست را پیدا کردی.");
   document.getElementById("score").textContent=fa(score);
   document.getElementById("next").classList.remove("hidden");
  }else{
   firstTry=false;
-  button.classList.add("wrong");
-  button.disabled=true;
-  feedback.className="bad";
-  feedback.innerHTML="<b>این گزینه درست نیست؛ دوباره فکر کن! 🔍</b><br>"+q.why+
-  "<br>به بار یون‌ها یا پیشوند تعداد اتم‌ها دقت کن. یک بار دیگر امتحان کن.";
+  btn.disabled=true;btn.classList.add("wrong");
+  f.className="bad";f.style.display="block";
+  f.innerHTML="<b>این پاسخ اشتباه است. دوباره تلاش کن!</b><br>"+q.why;
  }
 }
-
 function nextQuestion(){
  index++;
- if(index>=questions.length){finishGame();return;}
+ if(index===questions.length){finish();return;}
  showQuestion();
 }
-
-function finishGame(){
+function finish(){
  document.getElementById("game").classList.add("hidden");
  document.getElementById("finish").classList.remove("hidden");
- document.getElementById("bar").style.width="100%";
- let percent=Math.round(score/30*100);
- let message=score>=27?"فوق‌العاده! استاد نام‌گذاری شدی 🏆":
- score>=22?"بسیار خوب! تسلطت عالی است 🌟":
- score>=15?"خوب بود؛ با کمی تمرین بهتر می‌شوی 💜":
- "وقت مرور و تمرین دوباره است؛ ناامید نشو!";
+ const percent=Math.round(score/questions.length*100);
+ let msg=score>=29?"فوق‌العاده! تسلط عالی 🏆":score>=24?"آفرین! عملکرد بسیار خوب 🌟":score>=16?"خوب بود؛ با تمرین بیشتر بهتر می‌شوی 💜":"نیاز به مرور بیشتر داری؛ دوباره تلاش کن.";
  document.getElementById("result").innerHTML=
  "<p><b>نام دانش‌آموز:</b> "+escapeHTML(studentName)+"</p>"+
- "<p><b>امتیاز نهایی:</b> "+fa(score)+" از ۳۰</p>"+
- "<p><b>درصد پاسخ‌های درست در تلاش اول:</b> "+fa(percent)+"٪</p>"+
- "<p><b>نتیجه:</b> "+message+"</p>"+
- "<p class='muted'>این کارنامه را ذخیره کن یا از آن تصویر بگیر و برای دبیر بفرست.</p>";
+ "<p><b>امتیاز:</b> "+fa(score)+" از ۳۲</p>"+
+ "<p><b>درصد موفقیت در تلاش اول:</b> "+fa(percent)+"٪</p>"+
+ "<p><b>نتیجه:</b> "+msg+"</p>"+
+ "<p class='muted'>از کارنامه تصویر بگیر و برای دبیر ارسال کن.</p>";
 }
 function escapeHTML(s){
  return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
