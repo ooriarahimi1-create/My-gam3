@@ -4,300 +4,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deutsch Challenge</title>
+<title>Deutsch Challenge | Starten wir A1</title>
 <style>
+:root{--purple:#65358b;--violet:#9b63b5;--pink:#f5c5df;--ink:#30213c;--cream:#fffafd}
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Tahoma,Arial,sans-serif;
- background:linear-gradient(135deg,#201044,#542b86,#a65dbb);
- color:#fff;min-height:100vh;padding:18px;
-}
-.container{max-width:650px;margin:auto}
-.card{
- background:#fff;color:#302044;border-radius:25px;
- padding:23px;margin-top:18px;
- box-shadow:0 12px 35px #16092b66;
-}
-h1{text-align:center;color:#f5c5ff;font-size:27px}
-h2{text-align:center;color:#713d91}
-.sub{text-align:center;color:#ddd}
-.people{display:flex;justify-content:center;gap:22px;
- margin:18px 0;font-size:65px}
-.person{
- background:#f6eaff;border-radius:25px;
- padding:12px;text-align:center;min-width:105px;
-}
-.person small{display:block;color:#713d91;font-weight:bold}
-input{
- width:100%;padding:15px;border:2px solid #d6b4eb;
- border-radius:14px;font-size:17px;margin:12px 0;
-}
-button{
- border:0;border-radius:14px;padding:14px;
- font-size:16px;font-weight:bold;cursor:pointer;
-}
-.main{background:#713d91;color:white;width:100%;margin-top:12px}
-.option{
- display:block;width:100%;text-align:right;
- background:#f1e8fa;color:#352344;
- margin:10px 0;border:2px solid transparent;
-}
-.option:hover{border-color:#9b63b9}
-.option:disabled{cursor:default;opacity:1}
-.correct{background:#d8f6df!important;border-color:#27a34a!important}
-.wrong{background:#ffe0e3!important;border-color:#dc4656!important}
-.top{
- display:flex;justify-content:space-between;
- background:#f1e8fa;padding:12px;border-radius:12px;
- font-weight:bold;
-}
-.progress{height:10px;background:#eadcf4;border-radius:10px;margin:15px 0}
-.bar{height:10px;background:#a65dbb;border-radius:10px;width:0;transition:.3s}
-.question{font-size:19px;font-weight:bold;line-height:2}
-.translation{color:#76518b;font-size:14px}
-.feedback{
- padding:13px;border-radius:12px;
- background:#f2eafa;margin-top:15px;line-height:1.9;
-}
-.hidden{display:none}
-.score{font-size:48px;color:#8a49a8;text-align:center;font-weight:bold}
-.result{text-align:center;line-height:2}
-.footer{text-align:center;color:#e6d3f4;font-size:12px;margin:18px}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#24113e,#633c83 55%,#bd83b9);min-height:100vh;color:var(--ink);padding:16px}
+.wrap{max-width:760px;margin:auto}
+header{text-align:center;color:white;padding:10px 0 4px}
+h1{font-size:clamp(25px,5vw,36px);margin:8px 0;color:#ffe4f4}
+header p{margin:6px;color:#f5e6ff}
+.card{background:var(--cream);border-radius:25px;padding:22px;margin:16px 0;box-shadow:0 12px 35px #16082b55}
+.people{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+.person{width:105px;text-align:center;background:#f5eafa;border-radius:20px;padding:9px 5px 10px}
+.person svg{width:70px;height:82px;display:block;margin:auto}
+.person b{font-size:13px;color:#63377e}
+h2{text-align:center;color:var(--purple);margin:4px 0 14px}
+.lead{text-align:center;line-height:2}
+input{width:100%;padding:14px;border:2px solid #d8b8e9;border-radius:13px;font-size:17px;font-family:inherit;margin:8px 0 12px}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:13px;padding:13px 16px;font-size:15px;font-weight:bold}
+.primary{width:100%;background:linear-gradient(90deg,#693a91,#a65eaa);color:white;margin-top:8px}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#f1e5f8;padding:12px;border-radius:13px;font-weight:bold;color:#583078}
+.progress{height:10px;background:#eadcf2;border-radius:20px;margin:14px 0 18px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#9a5db7,#e38ab9);transition:width .25s}
+.tag{display:inline-block;background:#f8e6f1;color:#873c75;border-radius:20px;padding:6px 12px;font-size:12px;margin-bottom:8px}
+.question{font-size:20px;line-height:1.9;font-weight:bold;margin:5px 0}
+.translation{font-size:14px;color:#765c83;margin-bottom:12px;line-height:1.8}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:#f0e8f7;color:#382744;text-align:right;border:2px solid transparent;min-height:54px;line-height:1.6}
+.opt:hover:not(:disabled){border-color:#a66ac0;background:#f8effb}
+.opt:disabled{opacity:1;cursor:default}
+.opt.correct{background:#dff5e5;border-color:#42a66a;color:#175d31}
+.opt.wrong{background:#ffe3e8;border-color:#d85b75;color:#8b263c}
+.feedback{margin-top:15px;padding:14px;border-radius:14px;background:#f4edf8;line-height:2}
+.feedback.good{background:#e8f7eb;color:#205d35}
+.feedback.bad{background:#fff0f1;color:#7e2939}
+.next{width:100%;margin-top:13px;background:#39224f;color:white}
+.hidden{display:none!important}
+.final-score{text-align:center;font-size:50px;color:#8c4ba5;font-weight:bold;margin:12px}
+.resultline{text-align:center;line-height:2}
+.small{font-size:12px;color:#765c83;text-align:center;line-height:1.8}
+.pill{display:inline-block;padding:7px 12px;background:#f1e5f8;border-radius:20px;margin:4px}
+@media(max-width:520px){.options{grid-template-columns:1fr}.card{padding:17px}.person{width:88px}.person svg{width:60px;height:72px}}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="wrap">
+<header>
+ <div style="font-size:34px">🇩🇪 ✨ 📚</div>
+ <h1>Deutsch Challenge</h1>
+ <p>Starten wir! A1 · Lektion 1 · Super!</p>
+</header>
 
-<h1>🇩🇪 Deutsch Challenge</h1>
-<p class="sub">Lektion 1 | Starten wir! A1</p>
+<section class="card" id="start">
+ <h2>به چالش آلمانی خوش آمدی!</h2>
+ <div class="people">
+  <div class="person">
+   <svg viewBox="0 0 80 90"><circle cx="40" cy="24" r="17" fill="#f1c39f"/><path d="M22 25Q18 2 41 5Q64 5 59 32L54 20Q43 27 27 18Z" fill="#6b3b2b"/><path d="M18 88Q18 48 40 48Q62 48 63 88" fill="#a45cae"/><circle cx="34" cy="25" r="2" fill="#35213d"/><circle cx="47" cy="25" r="2" fill="#35213d"/><path d="M35 34Q40 38 46 34" stroke="#a34d62" stroke-width="2" fill="none"/></svg>
+   <b>Anna</b>
+  </div>
+  <div class="person">
+   <svg viewBox="0 0 80 90"><circle cx="40" cy="24" r="17" fill="#d99c70"/><path d="M23 20Q24 3 43 7Q58 8 58 22L51 17L29 18Z" fill="#493027"/><path d="M17 88Q18 48 40 48Q62 48 63 88" fill="#477caa"/><circle cx="34" cy="25" r="2" fill="#35213d"/><circle cx="47" cy="25" r="2" fill="#35213d"/><path d="M35 34Q40 38 46 34" stroke="#934c48" stroke-width="2" fill="none"/></svg>
+   <b>Max</b>
+  </div>
+  <div class="person">
+   <svg viewBox="0 0 80 90"><circle cx="40" cy="24" r="17" fill="#e9b18b"/><path d="M22 26Q15 1 41 4Q65 5 59 39L54 22Q39 29 27 19Z" fill="#30202b"/><path d="M18 88Q18 48 40 48Q62 48 63 88" fill="#d76b91"/><circle cx="34" cy="25" r="2" fill="#35213d"/><circle cx="47" cy="25" r="2" fill="#35213d"/><path d="M35 34Q40 38 46 34" stroke="#a34d62" stroke-width="2" fill="none"/></svg>
+   <b>Sara</b>
+  </div>
+ </div>
+ <p class="lead">۲۰ سؤال چهارگزینه‌ای از مطالب درس اول<br>هر پاسخ صحیح = یک امتیاز ⭐<br>بعد از هر پاسخ، توضیح آموزشی می‌بینی.</p>
+ <label for="student"><b>نام و نام خانوادگی:</b></label>
+ <input id="student" placeholder="نامت را اینجا بنویس">
+ <button class="primary" onclick="startGame()">🚀 شروع مسابقه</button>
+ <p class="small">موضوع‌ها: سلام و احوالپرسی، معرفی، du و Sie، املا و حروف، کشور و شهر، فعل‌ها و واژگان درس.</p>
+</section>
 
-<div class="people">
- <div class="person">👩🏻‍🎓<small>Anna</small></div>
- <div class="person">👨🏻‍🎓<small>Max</small></div>
- <div class="person">👩🏽‍🎓<small>Sara</small></div>
-</div>
+<section class="card hidden" id="game">
+ <div class="top"><span id="counter">سؤال ۱ از ۲۰</span><span id="score">⭐ امتیاز: ۰</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <span class="tag" id="topic">معرفی</span>
+ <div class="people" style="margin:2px 0 8px">
+  <div class="person" style="width:76px"><span style="font-size:34px">👩🏻‍🎓</span><b>Anna</b></div>
+  <div class="person" style="width:76px"><span style="font-size:34px">👨🏻‍🎓</span><b>Max</b></div>
+  <div class="person" style="width:76px"><span style="font-size:34px">👩🏽‍🎓</span><b>Sara</b></div>
+ </div>
+ <div class="question" id="question"></div>
+ <div class="translation" id="translation"></div>
+ <div class="options" id="options"></div>
+ <div class="feedback hidden" id="feedback"></div>
+ <button class="next hidden" id="next" onclick="nextQuestion()">سؤال بعدی ←</button>
+</section>
 
-<div class="card" id="start">
-<h2>🌟 به مسابقه آلمانی خوش آمدید!</h2>
-<p style="text-align:center;line-height:2">
-۱۵ سؤال جذاب در انتظار شماست.<br>
-هر پاسخ صحیح یک امتیاز دارد.<br>
-با دقت جواب بده و رکورد خودت را ثبت کن!
-</p>
-<label>نام و نام خانوادگی:</label>
-<input id="student" placeholder="نام خود را وارد کنید">
-<button class="main" onclick="begin()">🚀 شروع مسابقه</button>
-</div>
-
-<div class="card hidden" id="game">
-<div class="top">
-<span id="number"></span>
-<span id="points">⭐ امتیاز: ۰</span>
-</div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div class="people">
- <span>👩🏻‍🏫</span><span>🎓</span><span>👨🏻‍🎓</span>
-</div>
-<div class="question" id="question"></div>
-<div class="translation" id="translation"></div>
-<div id="options"></div>
-<div class="feedback hidden" id="feedback"></div>
-<button class="main hidden" id="next" onclick="nextQuestion()">سؤال بعدی ←</button>
-</div>
-
-<div class="card hidden" id="finish">
-<h2>🏆 مسابقه تمام شد!</h2>
-<div class="result">
-<div style="font-size:55px">🎉🥇🎉</div>
-<p>آفرین <strong id="finalName"></strong>!</p>
-<div class="score" id="finalScore"></div>
-<p id="details"></p>
-<p id="message"></p>
-</div>
-<button class="main" onclick="restart()">🔄 شروع دوباره</button>
-</div>
-
-<div class="footer">Deutsch Challenge | Viel Erfolg! 🌸</div>
+<section class="card hidden" id="finish">
+ <h2>🏆 نتیجه مسابقه</h2>
+ <div style="text-align:center;font-size:45px">🎉 🥇 🎉</div>
+ <div class="resultline">آفرین <b id="finalName"></b>!</div>
+ <div class="final-score" id="finalScore">۰ از ۲۰</div>
+ <div class="resultline" id="detail"></div>
+ <p class="resultline" id="message"></p>
+ <div class="resultline"><span class="pill">Deutsch Challenge</span><span class="pill">Lektion 1</span></div>
+ <button class="primary" onclick="restart()">🔄 زبان‌آموز بعدی</button>
+ <p class="small">این نتیجه روی همین دستگاه نمایش داده می‌شود و به‌صورت خودکار برای دبیر ارسال نمی‌شود.</p>
+</section>
 </div>
 
 <script>
 const questions=[
-{
-q:"Wie heißt du?",
-t:"اسم تو چیست؟",
-a:["Wie alt bist du?","Ich heiße Anna.","Wo wohnst du?","Ich komme aus Iran."],
-c:1,e:"برای پرسیدن نام می‌گوییم Wie heißt du? پاسخ: Ich heiße Anna."
-},
-{
-q:"کدام گزینه به معنی صبح بخیر است؟",
-t:"Guten Morgen",
-a:["Gute Nacht","Auf Wiedersehen","Guten Morgen","Guten Abend"],
-c:2,e:"Guten Morgen یعنی صبح بخیر."
-},
-{
-q:"Ich ___ aus Deutschland.",
-t:"من اهل آلمان هستم.",
-a:["komme","kommst","kommt","kommen"],
-c:0,e:"برای ضمیر ich، فعل kommen به شکل komme صرف می‌شود."
-},
-{
-q:"Wo wohnst du?",
-t:"کجا زندگی می‌کنی؟",
-a:["Ich bin Sara.","Ich spreche Deutsch.","Ich komme aus Iran.","Ich wohne in Berlin."],
-c:3,e:"در پاسخ به محل زندگی از فعل wohnen استفاده می‌کنیم."
-},
-{
-q:"Er ___ Deutsch.",
-t:"او آلمانی صحبت می‌کند.",
-a:["spreche","sprichst","spricht","sprechen"],
-c:2,e:"صرف فعل sprechen برای er به شکل spricht است."
-},
-{
-q:"کدام ضمیر به معنی «آن‌ها» نیست؟",
-t:"Personalpronomen",
-a:["ich","sie","er","du"],
-c:1,e:"در این سؤال منظور ضمیرهای مفرد است؛ ich، er و du مفرد هستند. sie می‌تواند به معنی آن‌ها باشد."
-},
-{
-q:"Ich komme ___ Iran.",
-t:"من اهل ایران هستم.",
-a:["in","aus","mit","bei"],
-c:1,e:"برای بیان مبدأ و کشور مبدأ از aus استفاده می‌کنیم."
-},
-{
-q:"کدام جمله درست است؟",
-t:"جمله‌سازی با فعل sein",
-a:["Ich bist Sara.","Ich sind Sara.","Ich bin Sara.","Ich ist Sara."],
-c:2,e:"صرف فعل sein: ich bin."
-},
-{
-q:"Wie ist deine Telefonnummer?",
-t:"شماره تلفنت چیست؟",
-a:["Ich wohne in Berlin.","Ich spreche Deutsch.","Ich heiße Max.","Meine Nummer ist 123456."],
-c:3,e:"این پرسش درباره شماره تلفن است."
-},
-{
-q:"عدد sieben کدام است؟",
-t:"Zahlen",
-a:["۵","۷","۹","۳"],
-c:1,e:"sieben یعنی هفت."
-},
-{
-q:"Sie ___ Englisch.",
-t:"شما انگلیسی صحبت می‌کنید.",
-a:["sprichst","spreche","sprechen","spricht"],
-c:2,e:"برای ضمیر محترمانه Sie از sprechen استفاده می‌کنیم."
-},
-{
-q:"کدام گزینه یک سؤال بله یا خیر است؟",
-t:"Ja/Nein-Frage",
-a:["Woher kommst du?","Wie heißt du?","Kommst du aus Iran?","Wo wohnst du?"],
-c:2,e:"سؤال‌های Ja/Nein با فعل شروع می‌شوند."
-},
-{
-q:"کدام حرف تعریف برای Tisch درست است؟",
-t:"Artikel",
-a:["die","das","der","den"],
-c:2,e:"der Tisch؛ حرف تعریف Tisch در حالت فاعلی der است."
-},
-{
-q:"Wir ___ Deutsch.",
-t:"ما آلمانی یاد می‌گیریم.",
-a:["lernt","lerne","lernst","lernen"],
-c:3,e:"فعل lernen برای ضمیر wir به شکل lernen صرف می‌شود."
-},
-{
-q:"Das ist meine Freundin Anna. معنی جمله چیست؟",
-t:"Vorstellen",
-a:["این دوست من آنا است.","من اهل آلمان هستم.","آنا آلمانی صحبت می‌کند.","اسم من آنا است."],
-c:0,e:"برای معرفی یک نفر می‌توانیم بگوییم Das ist meine Freundin Anna."
-}
+{topic:"سلام و احوالپرسی",q:"کدام عبارت به معنی «صبح بخیر» است؟",tr:"Guten Morgen",a:["Guten Abend","Guten Morgen","Guten Tag","Hallo"],c:1,why:"Guten Morgen یعنی صبح بخیر. Guten Abend یعنی عصر بخیر."},
+{topic:"معرفی",q:"برای گفتن «اسم من آنا است» کدام جمله درست است؟",tr:"Mein Name ist Anna.",a:["Ich Name Anna.","Mein Name ist Anna.","Meine Name Anna.","Ich bin Name Anna."],c:1,why:"الگوی معرفی در درس: Mein Name ist Anna."},
+{topic:"پرسیدن نام",q:"برای پرسیدن نام یک دوست، کدام جمله مناسب است؟",tr:"غیررسمی (du)",a:["Wie heißen Sie?","Wie heißt du?","Woher kommen Sie?","Wie bitte?"],c:1,why:"Wie heißt du? برای خطاب غیررسمی با du به کار می‌رود."},
+{topic:"پرسیدن نام",q:"کدام پرسش برای خطاب رسمی مناسب است؟",tr:"رسمی (Sie)",a:["Wie heißt du?","Wer bist du?","Wie heißen Sie?","Wo wohnst du?"],c:2,why:"در خطاب رسمی از Sie استفاده می‌کنیم: Wie heißen Sie?"},
+{topic:"صرف فعل",q:"جای خالی را کامل کن: Ich ___ Fabio.",tr:"من فابیو هستم / نامم فابیو است.",a:["heißen","heißt","heiße","heißt du"],c:2,why:"برای ich، فعل heißen به شکل heiße می‌آید."},
+{topic:"صرف فعل",q:"جای خالی را کامل کن: Wie ___ du?",tr:"اسمت چیست؟",a:["heiße","heißt","heißen","heißt Sie"],c:1,why:"برای du، شکل فعل heißen برابر heißt است."},
+{topic:"رسمی و غیررسمی",q:"کدام ضمیر برای خطاب رسمی به کار می‌رود؟",tr:"مثلاً هنگام صحبت محترمانه با فردی",a:["du","ich","Sie","er"],c:2,why:"Sie با حرف بزرگ نوشته می‌شود و برای خطاب رسمی است."},
+{topic:"عبارت‌های کاربردی",q:"عبارت «Wie bitte?» در گفت‌وگو چه کاربردی دارد؟",tr:"وقتی چیزی را نشنیده‌ایم یا متوجه نشده‌ایم",a:["خداحافظ","ببخشید، لطفاً تکرار می‌کنید؟","صبح بخیر","اسم من ... است"],c:1,why:"Wie bitte? برای درخواست تکرار یا روشن‌تر گفتن مطلب استفاده می‌شود."},
+{topic:"عبارت‌های کاربردی",q:"معنی Entschuldigung چیست؟",tr:"یک عبارت مؤدبانه",a:["متشکرم","خواهش می‌کنم","ببخشید","شب بخیر"],c:2,why:"Entschuldigung یعنی ببخشید / عذر می‌خواهم."},
+{topic:"عبارت‌های کاربردی",q:"در پاسخ به Danke معمولاً چه می‌گوییم؟",tr:"تشکر و پاسخ به تشکر",a:["Bitte","Guten Morgen","Auf Wiedersehen","Wie heißt du?"],c:0,why:"Bitte می‌تواند در پاسخ به Danke به معنی خواهش می‌کنم باشد."},
+{topic:"حروف و املا",q:"اگر بخواهیم بگوییم «من هجی می‌کنم»، کدام درست است؟",tr:"Ich buchstabiere.",a:["Ich heiße.","Ich buchstabiere.","Ich komme.","Ich wohne."],c:1,why:"buchstabieren یعنی هجی کردن؛ Ich buchstabiere یعنی من هجی می‌کنم."},
+{topic:"واژگان",q:"کدام گزینه به معنی «تاکسی» است؟",tr:"das Taxi",a:["der Bus","das Taxi","das Auto","der Tee"],c:1,why:"Taxi در درس با حرف تعریف das آمده است: das Taxi."},
+{topic:"حرف تعریف",q:"حرف تعریف واژه Kaffee در درس چیست؟",tr:"___ Kaffee",a:["die","das","der","den"],c:2,why:"در واژگان درس: der Kaffee."},
+{topic:"حرف تعریف",q:"کدام ترکیب درست است؟",tr:"حرف تعریف + واژه",a:["der Pizza","das Pizza","die Pizza","den Pizza"],c:2,why:"در واژگان درس: die Pizza."},
+{topic:"واژگان",q:"Bluse به معنی چیست؟",tr:"die Bluse",a:["بلوز زنانه","اتوبوس","قهوه","کامپیوتر"],c:0,why:"die Bluse یعنی بلوز."},
+{topic:"کشورها",q:"کدام گزینه نام کشور آلمان به زبان آلمانی است؟",tr:"Deutschland",a:["Spanien","Polen","Deutschland","Italien"],c:2,why:"Deutschland یعنی آلمان."},
+{topic:"شهرها",q:"Berlin نام کدام‌یک است؟",tr:"Berlin",a:["کشور","شهر","زبان","نام خانوادگی"],c:1,why:"Berlin نام شهر برلین، پایتخت آلمان است."},
+{topic:"آمدن از",q:"جای خالی را کامل کن: Ich komme ___ Italien.",tr:"من اهل ایتالیا هستم.",a:["in","aus","bei","und"],c:1,why:"برای گفتن اهل کجا بودن از ساختار kommen aus استفاده می‌کنیم."},
+{topic:"زندگی کردن",q:"کدام جمله می‌گوید «من در برلین زندگی می‌کنم»؟",tr:"wohnen in",a:["Ich komme Berlin.","Ich heiße Berlin.","Ich wohne in Berlin.","Ich bin aus Berlin wohnen."],c:2,why:"ساختار درست: Ich wohne in Berlin."},
+{topic:"ضمیرها",q:"کدام ضمیر به معنی «او» برای یک مرد است؟",tr:"Personalpronomen",a:["sie","wir","er","ich"],c:2,why:"er یعنی او برای مذکر؛ sie برای مؤنث یا آن‌ها هم به کار می‌رود."}
 ];
-
-let index=0,score=0,name="",answered=false;
-
-function begin(){
- name=document.getElementById("student").value.trim();
- if(!name){alert("لطفاً نام خود را وارد کنید.");return;}
+let index=0,score=0,studentName="",locked=false;
+const faDigits=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function startGame(){
+ const field=document.getElementById("student");
+ studentName=field.value.trim();
+ if(!studentName){alert("لطفاً نام و نام خانوادگی را وارد کن.");field.focus();return;}
  index=0;score=0;
  document.getElementById("start").classList.add("hidden");
+ document.getElementById("finish").classList.add("hidden");
  document.getElementById("game").classList.remove("hidden");
  showQuestion();
 }
-
 function showQuestion(){
- answered=false;
+ locked=false;
  const q=questions[index];
- document.getElementById("number").textContent=
- "سؤال "+(index+1)+" از "+questions.length;
- document.getElementById("points").textContent="⭐ امتیاز: "+score;
- document.getElementById("bar").style.width=
- (index/questions.length*100)+"%";
+ document.getElementById("counter").textContent="سؤال "+faDigits(index+1)+" از "+faDigits(questions.length);
+ document.getElementById("score").textContent="⭐ امتیاز: "+faDigits(score);
+ document.getElementById("bar").style.width=(index/questions.length*100)+"%";
+ document.getElementById("topic").textContent=q.topic;
  document.getElementById("question").textContent=q.q;
- document.getElementById("translation").textContent=q.t;
- document.getElementById("feedback").classList.add("hidden");
+ document.getElementById("translation").textContent=q.tr;
+ document.getElementById("feedback").className="feedback hidden";
  document.getElementById("next").classList.add("hidden");
-
- const box=document.getElementById("options");
- box.innerHTML="";
+ const box=document.getElementById("options");box.innerHTML="";
+ const letters=["الف","ب","ج","د"];
  q.a.forEach((answer,i)=>{
-  const b=document.createElement("button");
-  b.className="option";
-  b.textContent=["الف","ب","ج","د"][i]+" ) "+answer;
-  b.onclick=()=>choose(i,b);
-  box.appendChild(b);
+  const b=document.createElement("button");b.className="opt";
+  b.textContent=letters[i]+" ـ "+answer;
+  b.onclick=()=>choose(i,b);box.appendChild(b);
  });
 }
-
-function choose(i,btn){
- if(answered)return;
- answered=true;
- const q=questions[index];
- const buttons=document.querySelectorAll(".option");
+function choose(choice,button){
+ if(locked)return;locked=true;
+ const q=questions[index],buttons=[...document.querySelectorAll(".opt")];
  buttons.forEach(b=>b.disabled=true);
  buttons[q.c].classList.add("correct");
-
- let feedback=document.getElementById("feedback");
- if(i===q.c){
-  score++;
-  feedback.innerHTML="✅ آفرین! پاسخ درست است.<br>"+q.e;
+ const fb=document.getElementById("feedback");
+ if(choice===q.c){
+  score++;fb.className="feedback good";
+  fb.innerHTML="✅ آفرین! پاسخ درست است.<br>"+q.why;
  }else{
-  btn.classList.add("wrong");
-  feedback.innerHTML="❌ پاسخ درست نیست.<br>پاسخ صحیح: <b>"+
-  q.a[q.c]+"</b><br>"+q.e;
+  button.classList.add("wrong");fb.className="feedback bad";
+  fb.innerHTML="❌ این پاسخ درست نیست.<br>پاسخ صحیح: <b>"+q.a[q.c]+"</b><br>"+q.why;
  }
- feedback.classList.remove("hidden");
- document.getElementById("points").textContent="⭐ امتیاز: "+score;
+ document.getElementById("score").textContent="⭐ امتیاز: "+faDigits(score);
  document.getElementById("next").classList.remove("hidden");
- document.getElementById("next").textContent=
- index===questions.length-1?"🏆 مشاهده نتیجه":"سؤال بعدی ←";
+ document.getElementById("next").textContent=index===questions.length-1?"🏆 دیدن نتیجه":"سؤال بعدی ←";
 }
-
 function nextQuestion(){
- if(!answered)return;
+ if(!locked)return;
  index++;
- if(index<questions.length){showQuestion();return;}
- finish();
+ if(index<questions.length)showQuestion();else finish();
 }
-
 function finish(){
  document.getElementById("game").classList.add("hidden");
  document.getElementById("finish").classList.remove("hidden");
- document.getElementById("finalName").textContent=name;
- document.getElementById("finalScore").textContent=score+" / 15";
- document.getElementById("details").textContent=
- "پاسخ صحیح: "+score+" | پاسخ نادرست: "+(15-score);
- let msg=score>=13?"فوق‌العاده! شما قهرمان آلمانی هستید! 🌟":
- score>=10?"عالی بود! پیشرفت خوبی داشتی! 👏":
- score>=7?"خوب بود! کمی بیشتر تمرین کن! 💜":
- "تلاش خوبی بود! دوباره درس را مرور کن! 🌷";
- document.getElementById("message").textContent=msg;
+ document.getElementById("bar").style.width="100%";
+ document.getElementById("finalName").textContent=studentName;
+ document.getElementById("finalScore").textContent=faDigits(score)+" از "+faDigits(questions.length);
+ document.getElementById("detail").textContent="پاسخ درست: "+faDigits(score)+" | پاسخ نادرست: "+faDigits(questions.length-score);
+ document.getElementById("message").textContent=score>=18?"فوق‌العاده! Sehr gut! 🌟":score>=15?"عالی بود! Weiter so! 👏":score>=10?"خوب بود؛ با مرور درس بهتر هم می‌شوی. 💜":"تلاش خوبی کردی؛ دوباره درس را مرور کن و بازی کن. 🌷";
 }
-
 function restart(){
  document.getElementById("finish").classList.add("hidden");
  document.getElementById("start").classList.remove("hidden");
  document.getElementById("student").value="";
+ document.getElementById("student").focus();
 }
 </script>
 </body>
